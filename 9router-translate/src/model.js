@@ -161,6 +161,24 @@ function execute() {
             name: "Jev 1.13 Free (OC)",
             description: "Jev 1.13 miễn phí qua OC (ctx 64K, out 32K), không reasoning",
             isNetworkRequired: true
+        },
+        {
+            id: "kr/claude-sonnet-5.5",
+            name: "Claude Sonnet 5.5 (Kiro)",
+            description: "Claude Sonnet 5.5 qua Kiro (ctx 1M, out 128K), cân bằng chất lượng và tốc độ",
+            isNetworkRequired: true
+        },
+        {
+            id: "kr/claude-haiku-5.5",
+            name: "Claude Haiku 5.5 (Kiro)",
+            description: "Claude Haiku 5.5 qua Kiro (ctx 200K, out 64K), nhanh và rẻ cho khối lượng lớn",
+            isNetworkRequired: true
+        },
+        {
+            id: "kr/claude-opus-5.5",
+            name: "Claude Opus 5.5 (Kiro)",
+            description: "Claude Opus 5.5 qua Kiro (ctx 1M, out 128K), chất lượng cao nhất cho bản dịch khó",
+            isNetworkRequired: true
         }
     ]);
 }

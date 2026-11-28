@@ -33,7 +33,10 @@ var LLM_MODEL_INFO = {
     "oc/nemotron-3.5-lightning-free": { apiModel: "oc/nemotron-3.5-lightning-free", maxOutput: 262144 },
     "oc/seaglass-alpha-free": { apiModel: "oc/seaglass-alpha-free", maxOutput: 131072 },
     "oc/big-pickle": { apiModel: "oc/big-pickle", maxOutput: 32000 },
-    "oc/jev-1.13-free": { apiModel: "oc/jev-1.13-free", maxOutput: 32000 }
+    "oc/jev-1.13-free": { apiModel: "oc/jev-1.13-free", maxOutput: 32000 },
+    "kr/claude-sonnet-5.5": { apiModel: "kr/claude-sonnet-5.5", maxOutput: 128000 },
+    "kr/claude-haiku-5.5": { apiModel: "kr/claude-haiku-5.5", maxOutput: 64000 },
+    "kr/claude-opus-5.5": { apiModel: "kr/claude-opus-5.5", maxOutput: 128000 }
 };
 
 function llmAddProviderConfig(config) {}
