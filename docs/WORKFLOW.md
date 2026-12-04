@@ -1,8 +1,8 @@
-# Workflow: tao, test, phat hanh extension
+# Quy trình tạo, test và phát hành extension
 
-Trich tu tai lieu he thong cua repo fork Darkrai9x; chi giu phan ap dung cho repo nay.
+## 1. Quy trình làm việc với coding agent
 
-## 1. Quy trình làm việc với AI trên pi
+Mở đầu phiên Codex, AGY hoặc Pi bằng yêu cầu đọc [AGENTS.md](../AGENTS.md) ở root.
 
 ### 1.1 Chuẩn bị một lần
 
@@ -19,7 +19,7 @@ node .agents/skills/vbook-extensions/scripts/vbook.js connect
 
 ### 1.2 Chọn mode theo yêu cầu
 
-| Bạn muốn | Mode | Câu lệnh mẫu trên pi |
+| Bạn muốn | Mode | Yêu cầu mẫu |
 |---|---|---|
 | Tạo extension mới từ URL | CREATE | `Dùng skill vbook-extensions, tạo extension comic từ https://site/truyen/x` |
 | Sửa extension hỏng | FIX | `Dùng skill vbook-extensions, fix extension X: detail trả rỗng` |
@@ -30,12 +30,10 @@ node .agents/skills/vbook-extensions/scripts/vbook.js connect
 
 ### 1.3 Vòng lặp làm việc chuẩn
 
-1. **Đọc trước khi sửa**: SKILL.md → đúng 1 file mode → `reference/runtime.md` → phần API liên quan.
-2. **Reproduce**: chạy script lỗi với input thật, phân loại (connectivity / domain move / selector / config / contract / referrer).
-3. **Sửa hẹp**, một concern mỗi lần.
-4. **Test lại** bằng CLI, verify data theo checklist (field, URL tuyệt đối, số lượng item, host khớp `metadata.source`).
-5. **Chuỗi phụ thuộc**: `detail → page → toc → chap → track`; đổi `config.js` thì test lại toàn bộ chain.
-6. **Bump `metadata.version` một lần** (fix/refactor), rồi **hỏi trước khi build/install**.
+1. Kiểm tra Git theo `AGENTS.md`, sau đó đọc skill và tài liệu mà mode yêu cầu.
+2. Khi sửa lỗi, tái hiện lỗi với input thật. Nếu chưa rõ nguyên nhân, ưu tiên kiểm tra chỉ đọc hoặc dùng probe tạm và dọn probe sau khi dùng. Khi có nhiều phương án cần người dùng chọn hoặc cách sửa ảnh hưởng ngoài phạm vi đã giao, ghi bằng chứng và các phương án vào `<ext>/SPEC.md`, rồi hỏi trước khi sửa.
+3. Sửa trong phạm vi yêu cầu. Chạy `vbook.js` cho từng script bị ảnh hưởng và các script phụ thuộc theo thứ tự `detail → page → toc → chap → track` khi extension có các script đó. Nếu đổi `config.js`, test lại toàn bộ chuỗi liên quan. Kiểm tra field, URL tuyệt đối, số lượng item và host theo checklist của skill.
+4. Xem lại diff. Mở đầu báo cáo test hoặc fix bằng trạng thái `PASS`, `FAIL` hoặc `UNTESTED`, rồi liệt kê trạng thái từng script kèm kết quả `vbook.js` hoặc lý do chưa test. Trong FIX mode, dừng sửa sau tối đa ba vòng sửa và test lại nếu lỗi vẫn còn. Khi bàn giao hoặc dừng vì chưa thể xử lý tiếp, cập nhật `<ext>/HANDOFF.md` với bằng chứng, điều kiện kết nối liên quan và bước tiếp theo.
 
 ### 1.4 Lệnh CLI thường dùng
 
@@ -56,7 +54,7 @@ node .agents/skills/vbook-extensions/scripts/vbook.js install <ext> [--no-icon]
 |---|---|
 | Đọc/soạn code, chọn selector, chạy CLI, đọc log | AI |
 | Cấp URL thật, bật dev mode, quyết định xoá extension | Bạn |
-| Build / install / commit / push | Chỉ khi bạn yêu cầu rõ |
+| Build / install / commit / push | Theo quyền thao tác đã nêu trong `AGENTS.md` |
 
 ## 2. Phát triển extension mới
 
@@ -170,7 +168,6 @@ Quy tắc:
   (`reference/verify-checklist.md`): field đủ, URL tuyệt đối, số item hợp lý, host khớp `metadata.source`.
 - `/extension/test` **không** trim `/` cuối URL như app thật — tự xử lý nếu site cần.
 - Mọi tham số `execute(...)` đều là string.
-- Sau ~3 vòng sửa không tiến triển: fetch lại trang, diff selector, đổi giả thuyết thay vì sửa mò.
 
 ### 2.6 Bẫy thường gặp (từ mục Troubleshooting của API)
 
@@ -190,11 +187,10 @@ Quy tắc:
 
 ### 2.7 Phát hành
 
-1. `metadata.version` tăng 1 (số nguyên).
-2. `vbook.js build <ext>` sinh `<ext>/plugin.zip` (mã hoá nếu `encrypt: true`); `vbook.js install <ext>` để cài thử.
-3. Thêm hoặc cập nhật entry trong registry đúng loại (`plugin.json` cho novel/comic, `translate.json`, `tts.json`, `ai.json`...): `name`, `author`, `path`, `version`, `source`, `icon`, `description`, `type`, `locale`.
-   `path` trỏ tới `https://raw.githubusercontent.com/hacmailau/vbook-ext-pi/main/<ext>/plugin.zip`.
-4. `python scripts/check_repo.py` phải exit 0, rồi commit cả `src/`, `plugin.json`, `plugin.zip` và registry.
+1. Xác nhận phạm vi phát hành từ yêu cầu của người dùng. Một yêu cầu chỉ build hoặc chỉ install đi theo hướng dẫn CLI của skill.
+2. Tăng `metadata.version` đúng một lần cho bản phát hành. Dùng `vbook.js build <ext>` để tạo lại `<ext>/plugin.zip`. Cài thử bằng `vbook.js install <ext>` khi được yêu cầu.
+3. Đồng bộ `version` và metadata liên quan trong mọi registry đang liệt kê extension. Ví dụ, `9router-translate` có trong cả `plugin.json` và `translate.json`. Xác minh `path` trỏ đến ZIP của extension trên nhánh `main`.
+4. Chạy `python scripts/check_repo.py` và kiểm tra diff. Khi được yêu cầu commit, đưa thay đổi source, manifest, ZIP và registry của bản phát hành vào cùng commit. Khi được yêu cầu push lên `main`, lưu ý đây là nhánh mà URL cài đặt vBook tải về.
 
 ### 2.8 Done nghĩa là
 

@@ -1,33 +1,20 @@
 # Repository agent guidance
 
+Applies to Codex, AGY, and Pi.
+
+## Working in this repository
+
+- Before editing, run `git status --short --branch` and inspect the relevant diff. Preserve existing changes and keep edits within the requested scope. Use separate worktrees for concurrent agents. If your task requires overwriting someone else's change, ask first.
+- Build, install, commit, push, publish, and destructive Git or file operations require an explicit request for that action. Use `python scripts/check_repo.py` before committing. Exit 0 is required.
+- Keep API keys, cookies, and private device or server addresses out of tracked files.
+- Before handing back changes, inspect the final diff and report what changed, what you verified, and what remains unverified.
+
 ## vBook extension work
 
-For any task that creates, fixes, tests, audits, refactors, builds, or installs a vBook extension, use the `vbook-extensions` skill at `.agents/skills/vbook-extensions/SKILL.md`.
-
-1. Read `SKILL.md` completely before changing an extension.
-2. Read only the matching mode file under `.agents/skills/vbook-extensions/modes/` (`create`, `fix`, `test`, `audit`, or `refactor`).
-3. Treat `extension-api.md` and `.agents/skills/vbook-extensions/reference/extension-api.md` as the current API contract. Keep the two files identical; when the contract changes, update both, then the skill guidance and templates.
-4. Test, build, and install only through `.agents/skills/vbook-extensions/scripts/vbook.js`; follow its connection and verification rules from the skill.
-5. `.agents/skills/vbook-extensions` is the only canonical skill source. `.claude/skills/vbook-extensions/SKILL.md` is only a compatibility pointer that tells Claude Code to read the canonical skill; do not copy references, modes, templates, or scripts into `.claude`.
-
-Do not infer permission to build, install, commit, or push from a request that only asks for review, documentation, or source edits.
-
-## Repository state
-
-Source-first layout: every extension keeps plaintext `src/` plus `plugin.json`, `icon.png` and the built `plugin.zip`. `vbook.js test|build|install` works for all of them.
-
-- Read `HANDOFF.md` first: current state, device connection steps, open items, pitfalls.
-- Read `README.md` for the layout and `docs/WORKFLOW.md` for the create/test/release workflow.
-- Read `docs/SYSTEM-OVERVIEW.md` for the runtime architecture, API contract layers, CLI path and common pitfalls (see its banner for which parts apply here).
-- Run `python scripts/check_repo.py` before committing; exit 0 is required.
-- Never commit API keys or personal host addresses into `src/` or `plugin.json`.
-
-## Agent execution gates (for pi)
-
-1. **Diagnose & SPEC first:** When a failure has an unclear root cause, run read-only or temporary diagnostic probes only (remove temporary probes afterward). Write `<ext>/SPEC.md` summarizing verified facts and options, then **stop and ask the user to choose an option** before applying code fixes.
-2. **Hard stop after 3 failed attempts:** In FIX mode, if `vbook.js test` still fails after at most 3 fix/retest cycles, **stop immediately** — do not keep looping on speculative edits.
-3. **Explicit PASS / FAIL report:** Start every test or fix report with a clear **PASS** or **FAIL** status, followed by a per-script status table (`PASS` / `FAIL` / `UNTESTED`) and exact `vbook.js` output/evidence.
-4. **Handoff on stop:** When stopping on FAIL or handing off work, write or update `<ext>/HANDOFF.md` with verified findings, device/network setup, and concrete next steps.
+- **Create, fix, test, audit, refactor, build, or install.** Read the full [canonical skill](.agents/skills/vbook-extensions/SKILL.md) before acting. Follow its routing and use `.agents/skills/vbook-extensions/scripts/vbook.js` for test, build, and install. Keep agent-specific copies limited to pointers to this skill.
+- **Develop or release.** Follow [docs/WORKFLOW.md](docs/WORKFLOW.md). Edit plaintext `src/` for script changes. Apply the version bump, package build, and registry updates together during release.
+- **Change the engine contract.** Keep [the root contract](extension-api.md) and [the skill copy](.agents/skills/vbook-extensions/reference/extension-api.md) identical. Update affected guidance and templates after both copies.
+- **Resume work or connect a device.** Read [HANDOFF.md](HANDOFF.md) and the relevant extension handoff. Use [README.md](README.md) for the repo layout and [docs/SYSTEM-OVERVIEW.md](docs/SYSTEM-OVERVIEW.md) for runtime architecture.
 
 ## Agent skills
 

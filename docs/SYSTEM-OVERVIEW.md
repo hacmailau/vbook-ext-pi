@@ -3,10 +3,10 @@
 > **Ghi chú cho agent.** Tài liệu này mô tả repo upstream `Darkrai9x/vbook-extensions` (fork, 20 extension,
 > layout hybrid, nhiều ext artifact-only). Repo `vbook-ext-pi` dùng layout source-first: mọi extension giữ `src/`.
 > Dùng tài liệu này để hiểu kiến trúc runtime, hợp đồng API, CLI và bẫy thường gặp (mục 4, 5, 7).
-> Bỏ qua các mục riêng của upstream: số liệu 20 extension (mục 2), khôi phục source từ git (mục 6.4, 10).
-> Quy trình chính thức của repo này nằm ở `README.md` và `docs/WORKFLOW.md`.
+> Phần số liệu 20 extension (mục 2) và khôi phục source (mục 6 và 10) ghi lại trạng thái upstream.
+> Quy trình chính thức của repo này nằm ở `AGENTS.md` và `docs/WORKFLOW.md`.
 
-Tài liệu mô tả repo, kiến trúc runtime, và quy trình làm việc với AI trên pi coding.
+Tài liệu mô tả kiến trúc runtime và các ghi chú lịch sử của repo upstream.
 
 ## 1. Repo này là gì
 
@@ -155,42 +155,11 @@ Trên pi coding, skill này đã được nạp sẵn (tên `vbook-extensions`),
 - Giữ nguyên thay đổi không liên quan trong working tree.
 - Script nằm trực tiếp trong `src/`, mỗi file một `execute`; giới hạn 10 MB/script, 2 MB/plugin.json, 5 MB/icon.
 
-## 6. Quy trình làm việc với AI trên pi
+## 6. Quy trình làm việc với coding agent
 
-### 6.1 Chuẩn bị một lần
+Xem [AGENTS.md](../AGENTS.md) để biết quy tắc chung và [quy trình làm việc](WORKFLOW.md#1-quy-trình-làm-việc-với-coding-agent) để chuẩn bị thiết bị, chọn mode và xác minh thay đổi.
 
-```bash
-# 1) Bật developer server trên điện thoại (chạm 7 lần vào tên phiên bản → Dev mode)
-# 2) Cấu hình server cho CLI (file bị gitignore)
-cp .agents/skills/vbook-extensions/scripts/servers.example.json \
-   .agents/skills/vbook-extensions/scripts/servers.json
-# sửa thành ["http://192.168.x.x:8080"]
-
-# 3) Kiểm tra kết nối
-node .agents/skills/vbook-extensions/scripts/vbook.js connect
-```
-
-### 6.2 Chọn mode theo yêu cầu
-
-| Bạn muốn | Mode | Câu lệnh mẫu trên pi |
-|---|---|---|
-| Tạo extension mới từ URL | CREATE | `Dùng skill vbook-extensions, tạo extension comic từ https://site/truyen/x` |
-| Sửa extension hỏng | FIX | `Dùng skill vbook-extensions, fix extension X: detail trả rỗng` |
-| Kiểm tra, không sửa | TEST | `Dùng skill vbook-extensions, test toàn bộ script của X` |
-| Quét sức khoẻ nhiều ext | AUDIT | `Dùng skill vbook-extensions, audit 20 extension còn lại` |
-| Chuẩn hoá code, giữ hành vi | REFACTOR | `Dùng skill vbook-extensions, refactor X theo template novel` |
-| Chỉ build/install | — | `build extension X` (đọc `reference/cli.md`) |
-
-### 6.3 Vòng lặp làm việc chuẩn
-
-1. **Đọc trước khi sửa**: SKILL.md → đúng 1 file mode → `reference/runtime.md` → phần API liên quan.
-2. **Reproduce**: chạy script lỗi với input thật, phân loại (connectivity / domain move / selector / config / contract / referrer).
-3. **Sửa hẹp**, một concern mỗi lần.
-4. **Test lại** bằng CLI, verify data theo checklist (field, URL tuyệt đối, số lượng item, host khớp `metadata.source`).
-5. **Chuỗi phụ thuộc**: `detail → page → toc → chap → track`; đổi `config.js` thì test lại toàn bộ chain.
-6. **Bump `metadata.version` một lần** (fix/refactor), rồi **hỏi trước khi build/install**.
-
-### 6.4 Khôi phục source plaintext (khi cần fix extension cũ)
+### Khôi phục source plaintext ở repo upstream
 
 ```bash
 # xem commit trước khi source bị xoá
@@ -207,27 +176,6 @@ git show b0b7cd4^:metruyenchu/src/detail.js | less
 ```
 
 Sau đó `vbook.js test metruyenchu detail.js <url>` mới chạy được.
-
-### 6.5 Lệnh CLI thường dùng
-
-```bash
-node .agents/skills/vbook-extensions/scripts/vbook.js connect
-node .agents/skills/vbook-extensions/scripts/vbook.js test <ext> detail.js <url>
-node .agents/skills/vbook-extensions/scripts/vbook.js test <ext> search.js "tien" 1
-node .agents/skills/vbook-extensions/scripts/vbook.js testall <ext...> --query tien --timeout 45000 --json report.json
-node .agents/skills/vbook-extensions/scripts/vbook.js build <ext> [out.zip]
-node .agents/skills/vbook-extensions/scripts/vbook.js install <ext> [--no-icon]
-```
-
-`testall` là triage: WORK / MOVED / AUTH-MSG / EMPTY / CRASH / UNREACHABLE / BAD_PLUGIN. Không được xoá extension chỉ vì một lần probe.
-
-### 6.6 Ranh giới trách nhiệm
-
-| Việc | Ai làm |
-|---|---|
-| Đọc/soạn code, chọn selector, chạy CLI, đọc log | AI |
-| Cấp URL thật, bật dev mode, quyết định xoá extension | Bạn |
-| Build / install / commit / push | Chỉ khi bạn yêu cầu rõ |
 
 ## 7. Phát triển extension mới
 
@@ -341,7 +289,7 @@ Quy tắc:
   (`reference/verify-checklist.md`): field đủ, URL tuyệt đối, số item hợp lý, host khớp `metadata.source`.
 - `/extension/test` **không** trim `/` cuối URL như app thật — tự xử lý nếu site cần.
 - Mọi tham số `execute(...)` đều là string.
-- Sau ~3 vòng sửa không tiến triển: fetch lại trang, diff selector, đổi giả thuyết thay vì sửa mò.
+- Xem [vòng lặp làm việc](WORKFLOW.md#13-vòng-lặp-làm-việc-chuẩn) để biết khi nào dừng sửa và bàn giao.
 
 ### 7.6 Bẫy thường gặp (từ mục Troubleshooting của API)
 
@@ -361,12 +309,7 @@ Quy tắc:
 
 ### 7.7 Phát hành
 
-1. `metadata.version` tăng 1 (số nguyên).
-2. `vbook.js build $EXT` → sinh `<ext>/plugin.zip` (mã hoá nếu `encrypt: true`); `install` để cài thử.
-3. Thêm entry vào registry đúng loại (`plugin.json` / `chinese_plugin.json` / `audio.json` /
-   `video_plugin.json` / `tts.json` / `translate.json` / `ai.json`): `name`, `author`, `path`,
-   `version`, `source`, `icon`, `description`, `type`, `locale`.
-4. Mirror artifact sang repo public: `python scripts/build_registry.py --src . --public ../public-repo`.
+Dùng [checklist phát hành của repo](WORKFLOW.md#27-phát-hành).
 
 ### 7.8 Done nghĩa là
 
@@ -390,12 +333,7 @@ Quy tắc:
 
 ## 9. Checklist trước khi commit
 
-1. `git status` — chỉ thay đổi dự kiến, không lẫn file rác (`*test.json`, `data.json`, `servers.json` đã gitignore).
-2. Extension đã test bằng `vbook.js` với URL thật, data verify theo checklist.
-3. `metadata.version` bump đúng một lần.
-4. `extension-api.md` và `reference/extension-api.md` vẫn giống hệt (`diff -q`).
-5. Registry index khớp với thư mục thực tế trên disk.
-6. Comment "giảng dạy" của template đã xoá.
+Xem [AGENTS.md](../AGENTS.md) và [checklist phát hành](WORKFLOW.md#27-phát-hành).
 
 ## 10. Khắc phục trạng thái repo hiện tại
 

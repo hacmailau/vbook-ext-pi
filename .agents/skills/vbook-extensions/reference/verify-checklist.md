@@ -15,4 +15,4 @@ Shared verification standard for CREATE / FIX / TEST / REFACTOR modes. After a s
 - **No silent domain move** — if `link`/`cover`/`href` come back on a **different host** than `plugin.json.metadata.source`, the site has moved even though the request returned `code:0`. Flag it even on an otherwise-passing script (see FIX mode's Domain swap).
 - **AI streaming completes cleanly** — `chatStream` emits tokens (or returns one complete non-empty string), checks HTTP errors, and returns success after the stream ends.
 
-All hold → the script passes. Any fail → read `log`, fix precisely, re-test. After ~3 fix/retest cycles without progress, re-fetch the live page and re-diff selectors before changing anything else.
+All hold → the script passes. If a check fails, capture the mismatch and relevant `log` output. In FIX mode, follow the [repository workflow](../../../../docs/WORKFLOW.md#13-vòng-lặp-làm-việc-chuẩn) for retries and handoff.

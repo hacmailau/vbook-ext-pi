@@ -34,8 +34,8 @@ whole dependent chain to be retested.
 
 ## 4. Finish
 
-Bump `metadata.version` once, summarize the convention changes and baseline parity, then
-ask before build/install.
+Summarize the convention changes and baseline parity. For a requested release, follow
+the [release checklist](../../../../docs/WORKFLOW.md#27-phát-hành).
 
 Done means output behavior matches the baseline and current template/runtime conventions
 hold.

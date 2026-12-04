@@ -49,12 +49,12 @@ type/format. Add optional features only when requested and supported.
 ## 3. Verify dependencies
 
 Retest every touched script against live data, then its dependents in chain order. A
-`code:0` result with wrong/empty data is still failure. After repeated no-progress
-attempts, re-fetch and reconsider the diagnosis rather than broadening the edit.
+`code:0` result with wrong/empty data is still failure. Follow the retry limit and
+handoff steps in the [repository workflow](../../../../docs/WORKFLOW.md#13-vòng-lặp-làm-việc-chuẩn).
 
 ## 4. Finish
 
-Bump `metadata.version` once, summarize cause and repair, and ask before build/install.
-Do not refactor unrelated code.
+Summarize the cause, repair, and per-script results. For a requested release, follow
+the [release checklist](../../../../docs/WORKFLOW.md#27-phát-hành).
 
 Done means the reported behavior and dependent chain pass with verified data.

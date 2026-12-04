@@ -88,11 +88,6 @@ node .agents/skills/vbook-extensions/scripts/vbook.js connect --server http://12
 - **Push bị từ chối** nếu commit mang email riêng. Xem mục 1.
 - **Không đóng gói lại zip bằng tay.** Dùng `vbook.js build`.
 
-## 7. Luật không được vi phạm
+## 7. Tiếp tục công việc
 
-- Test, build, install chỉ qua `.agents/skills/vbook-extensions/scripts/vbook.js`.
-- Không suy ra quyền build, install, commit, push từ yêu cầu review hay sửa source. Hỏi trước.
-- `code:0` chưa phải pass. Verify field, URL tuyệt đối, số item, host.
-- Không commit API key, IP thiết bị, mã truy cập hay cookie vào repo.
-- Bump `metadata.version` đúng một lần cho mỗi lần phát hành.
-- Chạy `python scripts/check_repo.py` trước khi commit; exit 0 là bắt buộc.
+Đọc [AGENTS.md](AGENTS.md) để biết quy tắc chung và [quy trình làm việc](docs/WORKFLOW.md) trước khi tiếp tục test hoặc phát hành.
