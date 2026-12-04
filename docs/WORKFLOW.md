@@ -2,18 +2,15 @@
 
 ## 1. Quy trình làm việc với coding agent
 
-Mở đầu phiên Codex, AGY hoặc Pi bằng yêu cầu đọc [AGENTS.md](../AGENTS.md) ở root.
+Dùng [AGENTS.md](../AGENTS.md) ở thư mục gốc làm nguồn hướng dẫn chung cho mọi coding agent. Nếu công cụ không tự nạp file này, thêm câu “Đọc `AGENTS.md` ở thư mục gốc và làm theo trước khi sửa” vào yêu cầu. Với công cụ có file hướng dẫn riêng, có thể đặt câu đó trong file mà công cụ đọc.
 
 ### 1.1 Chuẩn bị một lần
 
-```bash
-# 1) Bật developer server trên điện thoại (chạm 7 lần vào tên phiên bản → Dev mode)
-# 2) Cấu hình server cho CLI (file bị gitignore)
-cp .agents/skills/vbook-extensions/scripts/servers.example.json \
-   .agents/skills/vbook-extensions/scripts/servers.json
-# sửa thành ["http://192.168.x.x:8080"]
+1. Bật developer server trên điện thoại bằng cách chạm 7 lần vào tên phiên bản để mở Dev mode.
+2. Trong `.agents/skills/vbook-extensions/scripts/`, sao chép `servers.example.json` thành `servers.json` và điền URL developer server vào danh sách `servers`. `servers.json` bị Git bỏ qua.
+3. Kiểm tra kết nối từ thư mục gốc của repo.
 
-# 3) Kiểm tra kết nối
+```text
 node .agents/skills/vbook-extensions/scripts/vbook.js connect
 ```
 

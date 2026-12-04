@@ -69,7 +69,7 @@ ERROR: src/ not found in <dir>
 
 ```
 vbook-extensions/
-├── AGENTS.md                  # luật repo cho agent (pi/Codex/Claude...)
+├── AGENTS.md                  # hướng dẫn chung cho coding agent
 ├── README.md                  # hướng dẫn skill + CLI + debug VS Code
 ├── extension-api.md           # contract API (2336 dòng) — nguồn chuẩn
 ├── extension_docs.md          # REST API của developer server
@@ -97,7 +97,7 @@ vbook-extensions/
 ### 4.1 Đường đi của một lần test
 
 ```
-pi / terminal
+Terminal
   └─ node .agents/skills/vbook-extensions/scripts/vbook.js test <ext> detail.js <url>
        ├─ đọc <ext>/plugin.json + <ext>/src/*.js từ disk
        ├─ resolve server: --server → $VBOOK_SERVER → scripts/servers.json (probe /connect)
@@ -144,7 +144,7 @@ pi / terminal
 | `.agents/.../scripts/vbook.js` | CLI duy nhất được phép |
 | `.claude/skills/.../SKILL.md` | pointer tương thích cho Claude Code, **không** copy tài nguyên |
 
-Trên pi coding, skill này đã được nạp sẵn (tên `vbook-extensions`), nên không cần cài thêm.
+Mọi agent có thể đọc `AGENTS.md` và các tài liệu được dẫn trong repo. Trình chạy script của vBook được truy cập qua CLI trong terminal.
 
 ### Nguyên tắc bất biến (từ SKILL.md)
 
