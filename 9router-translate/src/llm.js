@@ -9,41 +9,29 @@ var LLM_ROTATE_KEY_STATUSES = { 401: true, 402: true, 403: true, 429: true };
 var LLM_MODEL_INFO = {
     "cbai/deepseek-v4.1-flash": { apiModel: "cbai/deepseek-v4.1-flash", maxOutput: 384000 },
     "cmc/deepseek/deepseek-v4.1-flash-fast": { apiModel: "cmc/deepseek/deepseek-v4.1-flash-fast", maxOutput: 384000 },
+    "cmc/zai-org/GLM-5.4": { apiModel: "cmc/zai-org/GLM-5.4", maxOutput: 384000 },
+    "cmc/minimax/minimax-m4": { apiModel: "cmc/minimax/minimax-m4", maxOutput: 384000 },
+    "cmc/recursive/flint-v1.1:free": { apiModel: "cmc/recursive/flint-v1.1:free", maxOutput: 384000 },
+    "cmc/reflection/beam-contributor:free": { apiModel: "cmc/reflection/beam-contributor:free", maxOutput: 384000 },
     "mistral/deepseek-v4-1-flash-1017": { apiModel: "mistral/deepseek-v4-1-flash-1017", maxOutput: 384000 },
-    "oc/deepseek-v4.1-flash-free": { apiModel: "oc/deepseek-v4.1-flash-free", maxOutput: 32000 },
-    "cx/gpt-6-luna[1m]": { apiModel: "cx/gpt-6-luna[1m]", maxOutput: 128000 },
+    "mistral/zai-glm-5-3-flash": { apiModel: "mistral/zai-glm-5-3-flash", maxOutput: 128000 },
+    "mistral/mistral-large-latest": { apiModel: "mistral/mistral-large-latest", maxOutput: 64000 },
+    "kr/claude-sonnet-5.5": { apiModel: "kr/claude-sonnet-5.5", maxOutput: 128000 },
+    "kr/claude-haiku-5.5": { apiModel: "kr/claude-haiku-5.5", maxOutput: 64000 },
+    "kr/claude-opus-5.5": { apiModel: "kr/claude-opus-5.5", maxOutput: 128000 },
+    "kr/qwen3-coder-next": { apiModel: "kr/qwen3-coder-next", maxOutput: 64000 },
     "cx/gpt-6.2-sol": { apiModel: "cx/gpt-6.2-sol", maxOutput: 128000 },
     "cx/gpt-6.2-sol[1m]": { apiModel: "cx/gpt-6.2-sol[1m]", maxOutput: 128000 },
     "cx/gpt-6.2-astra": { apiModel: "cx/gpt-6.2-astra", maxOutput: 128000 },
     "cx/gpt-6.2-astra[1m]": { apiModel: "cx/gpt-6.2-astra[1m]", maxOutput: 128000 },
-    "gemini/gemini-4-hydrogen": { apiModel: "gemini/gemini-4-hydrogen", maxOutput: 65536 },
-    "gemini/gemini-4-argon": { apiModel: "gemini/gemini-4-argon", maxOutput: 32768 },
-    "gemini/gemini-3.8-flash": { apiModel: "gemini/gemini-3.8-flash", maxOutput: 65536 },
-    "gemini/gemini-3.5-flash-lite": { apiModel: "gemini/gemini-3.5-flash-lite", maxOutput: 65536 },
-    "gemini/gemma-4-31b-it": { apiModel: "gemini/gemma-4-31b-it", maxOutput: 32768 },
-    "mistral/mistral-large-latest": { apiModel: "mistral/mistral-large-latest", maxOutput: 64000 },
-    "mistral/zai-glm-5-3-flash": { apiModel: "mistral/zai-glm-5-3-flash", maxOutput: 128000 },
-    "mmf/mimo-auto": { apiModel: "mmf/mimo-auto", maxOutput: 131072 },
-    "oc/mimo-v2.6-flash-free": { apiModel: "oc/mimo-v2.6-flash-free", maxOutput: 32000 },
-    "oc/hy4-flash-free": { apiModel: "oc/hy4-flash-free", maxOutput: 65536 },
-    "oc/beam-free": { apiModel: "oc/beam-free", maxOutput: 131072 },
-    "oc/iceman-free": { apiModel: "oc/iceman-free", maxOutput: 131072 },
-    "oc/flint-40b-free": { apiModel: "oc/flint-40b-free", maxOutput: 65536 },
-    "oc/nemotron-3.5-super-vl-free": { apiModel: "oc/nemotron-3.5-super-vl-free", maxOutput: 131072 },
-    "oc/nemotron-3.5-lightning-free": { apiModel: "oc/nemotron-3.5-lightning-free", maxOutput: 262144 },
-    "oc/seaglass-alpha-free": { apiModel: "oc/seaglass-alpha-free", maxOutput: 131072 },
-    "oc/big-pickle": { apiModel: "oc/big-pickle", maxOutput: 32000 },
-    "oc/jev-1.13-free": { apiModel: "oc/jev-1.13-free", maxOutput: 32000 },
-    "kr/claude-sonnet-5.5": { apiModel: "kr/claude-sonnet-5.5", maxOutput: 128000 },
-    "kr/claude-haiku-5.5": { apiModel: "kr/claude-haiku-5.5", maxOutput: 64000 },
-    "kr/claude-opus-5.5": { apiModel: "kr/claude-opus-5.5", maxOutput: 128000 }
+    "cx/gpt-6-luna[1m]": { apiModel: "cx/gpt-6-luna[1m]", maxOutput: 128000 }
 };
 
 function llmAddProviderConfig(config) {}
 
 function llmNormalizeModel(model) {
     var selected = String(model || "").trim();
-    return LLM_MODEL_INFO[selected] ? selected : LLM_DEFAULT_MODEL;
+    return Object.prototype.hasOwnProperty.call(LLM_MODEL_INFO, selected) ? selected : LLM_DEFAULT_MODEL;
 }
 
 // options: { temperature, maxTokens, json }

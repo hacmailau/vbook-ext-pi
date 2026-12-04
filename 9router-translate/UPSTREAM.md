@@ -11,7 +11,7 @@
 
 - [plugin.json](plugin.json): `metadata.name`, `metadata.source`, `metadata.description`, `config.support_url`, `metadata.version` độc lập theo chu kỳ phát hành của `9router-translate`.
 - [src/llm.js](src/llm.js): `LLM_NAME = "9Router"`, `LLM_ENDPOINT`, `LLM_DEFAULT_MODEL`, `LLM_ANALYSIS_MODEL`, bảng `LLM_MODEL_INFO`, và bỏ logic `thinking` riêng của DeepSeek.
-- [src/model.js](src/model.js): danh sách model của 9Router (bao gồm các model từ `/v1/models` và nhóm Kiro Claude).
+- [src/model.js](src/model.js): danh sách model được phép chọn từ Codebuddy, Command Code, Mistral, Kiro và OpenAI Codex.
 - [icon.png](icon.png): icon riêng của `9router-translate`.
 - [src/config.js](src/config.js): ngoài đồng bộ upstream, giữ tự khởi tạo prompt mặc định `bien-tap` trong `initializeTranslationPrompts()` khi `stored === undefined`.
 
