@@ -140,7 +140,7 @@ function initializeTranslationPrompts() {
                 var definition = definitions[index];
                 var stored = storedPrompts[definition.id];
                 if (stored === translationLegacyPrompt(definition.rule) ||
-                    (definition.id === "tu-nhien" && stored === undefined)) {
+                    ((definition.id === "tu-nhien" || definition.id === "bien-tap") && stored === undefined)) {
                     rows.push({ key: definition.id, value: definition.rule });
                 }
             }
