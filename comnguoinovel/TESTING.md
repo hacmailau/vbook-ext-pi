@@ -20,6 +20,28 @@ S="--server http://127.0.0.1:8080"   # hoặc đặt VBOOK_SERVER
 | S4 | `grep -n -i -E "secret\|apikey\|api_key\|password" comnguoinovel/src/*.js comnguoinovel/plugin.json` | Không có secret thật. Tên biến chứa `token` (ví dụ `chapterTokenFromHtml`) là bình thường. |
 | S5 | Tìm serial thiết bị, đường dẫn thư mục người dùng, IP nội bộ, token trong tài liệu và `src/` | Không có kết quả. |
 
+### Kiểm tra kiểu JavaScript trong Zed
+
+Zed dùng [jsconfig.json](jsconfig.json) cho `comnguoinovel/src/`. Các khai báo
+editor trong [types/vbook.d.ts](../types/vbook.d.ts) bao phủ phần API cần cho
+extension này. [extension-api.md](../extension-api.md) mô tả hợp đồng runtime.
+Nếu có TypeScript CLI, chạy từ thư mục gốc của repo.
+
+```text
+tsc --project comnguoinovel/jsconfig.json
+```
+
+Tiêu chí đạt:
+
+- Lệnh thoát `0` và không sinh file. Mở `src/search.js` trong Zed và gõ thử
+  `Response.` để thấy gợi ý `success` và `error`.
+- Thử `Response.sucess("x")` hoặc `fetch("https://example.com", { timeout: "slow" })`
+  ở cuối buffer. Zed phải báo lỗi thuộc tính hoặc kiểu tương ứng. Hoàn tác đoạn
+  thử sau khi kiểm tra.
+- `document` và `require` không có khai báo trong scope của extension. Những
+  API dùng riêng bên trong hàm chạy qua `callJs` có ghi chú tại chỗ trong
+  [reader.js](src/reader.js).
+
 ## 2. Kiểm tra trên thiết bị (cần vBook dev server)
 
 Điều kiện:

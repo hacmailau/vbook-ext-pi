@@ -51,7 +51,9 @@ function randomKey() {
 function pageRead(apiUrl, token, key) {
     var status = 0, body = "";
     try {
+        // @ts-expect-error localStorage here belongs to the WebView page.
         var bearer = localStorage.getItem("accessToken") || "";
+        // @ts-expect-error XMLHttpRequest is supplied by the WebView page.
         var x = new XMLHttpRequest();
         x.open("POST", apiUrl, false);
         x.withCredentials = true;
@@ -65,7 +67,9 @@ function pageRead(apiUrl, token, key) {
         status = x.status;
         body = String(x.responseText || "");
     } catch (e) { body = String(e && e.message || e); }
+    // @ts-expect-error vBook supplies this bridge inside callJs.
     _callNativeFunction(JSON.stringify(["putVariable", "status", String(status)]));
+    // @ts-expect-error vBook supplies this bridge inside callJs.
     _callNativeFunction(JSON.stringify(["putVariable", "body", body]));
     return "";
 }
