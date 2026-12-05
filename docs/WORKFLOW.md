@@ -53,6 +53,32 @@ node .agents/skills/vbook-extensions/scripts/vbook.js install <ext> [--no-icon]
 | Cấp URL thật, bật dev mode, quyết định xoá extension | Bạn |
 | Build / install / commit / push | Theo quyền thao tác đã nêu trong `AGENTS.md` |
 
+### 1.6 Chạy kiểm tra trong Zed
+
+Mở thư mục gốc của repo trong Zed, rồi dùng `task: spawn` để chọn task. Terminal
+của Zed cần có Git, Node.js và Python 3. `Repo: Check` gọi `check_repo.py` qua
+`node scripts/check_repo.cjs`, dùng lệnh `python` trên Windows và `python3`
+trên Linux. Các task vBook dùng cấu hình thiết bị ở mục 1.1 hoặc biến môi trường
+`VBOOK_SERVER` của tiến trình Zed. Với worktree mới, chuẩn bị kết nối riêng vì
+`servers.json` bị Git bỏ qua. Khi dùng USB trên Windows, xem mục kết nối trong
+[`HANDOFF.md`](../HANDOFF.md).
+
+#### Tiêu chí nghiệm thu Phase 1
+
+| Kiểm tra | Cách thử và điều kiện đạt |
+|---|---|
+| Cấu hình dự án | Mở repo trong Zed trên Windows. `task: spawn` hiện đủ 5 task bên dưới. Mở `src/search.js` của một extension, kiểm tra điều hướng tới một hàm trong file và lưu một chỉnh sửa có thể hoàn tác. Git diff chỉ phản ánh nội dung đã chỉnh. `.scratch/` và `report.json` vẫn có thể mở khi tồn tại. |
+| `Repo: Check` | Chạy từ một file trong thư mục extension. Task chạy ở gốc worktree, in `OK` và thoát `0`. Với một chỉnh sửa vô hại chưa lưu, ví dụ thêm một dòng trống vào tài liệu, editor lưu buffer trước khi chạy. Hoàn tác chỉnh sửa kiểm tra sau đó. |
+| `Git: Status` | Đầu ra khớp `git status --short --branch` tại gốc, gồm cả nhánh và file chưa track nếu có. |
+| `Git: Diff Summary vs HEAD` | Đầu ra khớp `git diff --stat HEAD --` tại gốc. Dùng Git Panel hoặc diff đầy đủ để review nội dung và xem file chưa track. |
+| `vBook: Connect` | Chạy với developer server đã cấu hình. CLI nhận diện đúng thiết bị và thoát `0`. Nếu chưa kết nối được, ghi lý do và đánh dấu kiểm thử runtime `UNTESTED`. |
+| `vBook: Search Smoke Test (3 extensions)` | Sau khi kết nối, chạy task và xác nhận editor lưu cả các buffer đang sửa. Task đạt tiêu chí tích hợp khi chạy hết và tạo `report.json` mới ở gốc worktree với đúng ba mục cho `comnguoinovel`, `truyendichai` và `truyendichus`, đều ghi `search.js`. Ghi trạng thái từng extension. Kết quả kiểm thử runtime chỉ đạt khi cả ba là `WORK`. |
+| Cấu hình cục bộ | Từ gốc, `git check-ignore .env .env.local .claude/settings.local.json report.json .agents/skills/vbook-extensions/scripts/servers.json` liệt kê đủ năm đường dẫn và `git ls-files --` với cùng danh sách cho kết quả rỗng. |
+
+`testall` có thể thoát `0` với kết quả khác `WORK` và ghi báo cáo từng phần
+trong lúc chạy. Đối chiếu tổng kết của lần chạy hiện tại với báo cáo. Khi nghiệm
+thu một sửa đổi extension, chạy các script bị ảnh hưởng theo mục 1.3.
+
 ## 2. Phát triển extension mới
 
 Nguồn chuẩn: `extension-api.md` (contract engine) + `extension_docs.md` (REST của dev server).

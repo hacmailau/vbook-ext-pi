@@ -1,0 +1,26 @@
+{
+  "file_scan_exclusions": [
+    "...",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.monitor",
+    "**/.pi",
+    "**/.env",
+    "**/.env.*",
+    "**/.agents/skills/vbook-extensions/scripts/servers.json"
+  ],
+  "languages": {
+    "JavaScript": {
+      "format_on_save": "off"
+    },
+    "Python": {
+      "format_on_save": "off"
+    },
+    "JSON": {
+      "format_on_save": "off"
+    },
+    "Markdown": {
+      "format_on_save": "off"
+    }
+  }
+}

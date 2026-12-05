@@ -1,0 +1,49 @@
+[
+  {
+    "label": "Repo: Check",
+    "command": "node",
+    "args": ["scripts/check_repo.cjs"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "Git: Status",
+    "command": "git",
+    "args": ["status", "--short", "--branch"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Git: Diff Summary vs HEAD",
+    "command": "git",
+    "args": ["diff", "--stat", "HEAD", "--"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "vBook: Connect",
+    "command": "node",
+    "args": [
+      ".agents/skills/vbook-extensions/scripts/vbook.js",
+      "connect"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "vBook: Search Smoke Test (3 extensions)",
+    "command": "node",
+    "args": [
+      ".agents/skills/vbook-extensions/scripts/vbook.js",
+      "testall",
+      "comnguoinovel",
+      "truyendichai",
+      "truyendichus",
+      "--query",
+      "tien",
+      "--timeout",
+      "45000",
+      "--json",
+      "report.json"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  }
+]
