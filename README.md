@@ -8,6 +8,7 @@ Extension cho ứng dụng vBook, kèm bộ công cụ để phát triển exten
 |---|---|---|
 | `comnguoinovel` | novel | Tìm, khám phá Chung/BL, đọc truyện từ comnguoinovel.site. Cần đăng nhập thủ công trong browser VBook để đọc chương. Chi tiết: [comnguoinovel/README.md](comnguoinovel/README.md). |
 | `truyendichai` | novel | Tìm, xem chi tiết, mục lục, đọc chương đã dịch từ truyendichai.com. Chương chưa dịch phải mở một lần trong trình duyệt vBook (Turnstile) hoặc gắn API key Gemini. Chi tiết: [truyendichai/SPEC.md](truyendichai/SPEC.md). |
+| `truyendichus` | novel | Tìm và đọc truyện qua API JSON, mặc định dùng mirror truyendich.space. Chi tiết: [truyendichus/SPEC.md](truyendichus/SPEC.md). |
 | `9router-translate` | translate | Dịch bằng endpoint tương thích OpenAI (9Router). Model mặc định `cbai/deepseek-v4.1-flash`; nhập API key trong phần cài đặt extension. |
 
 ## Cài vào vBook
@@ -26,6 +27,7 @@ https://raw.githubusercontent.com/hacmailau/vbook-ext-pi/main/plugin.json
 plugin.json, translate.json, ...         # registry: danh sách extension app tải về
 extension-api.md                         # contract API của engine vBook
 docs/WORKFLOW.md                         # quy trình tạo, test, phát hành
+docs/PLAYBOOK-api-recon.md               # khảo sát API website mới trước khi viết extension
 docs/extension_docs.md                   # REST API của developer server
 scripts/check_repo.py                    # kiểm tra nhất quán, chạy trước khi commit
 .agents/skills/vbook-extensions/         # skill cho AI agent: CLI vbook.js, template, reference
@@ -34,6 +36,8 @@ scripts/check_repo.py                    # kiểm tra nhất quán, chạy trư�
 Chỉ có `src/` là source. `plugin.zip` là output của `vbook.js build`, đừng sửa tay.
 
 ## Tạo extension mới
+
+Với website mới, xem [playbook khảo sát API](docs/PLAYBOOK-api-recon.md) trước khi viết extension.
 
 1. Bật Dev mode trên điện thoại và tạo `.agents/skills/vbook-extensions/scripts/servers.json` từ `servers.example.json` (file này bị gitignore).
 2. Chép `.agents/skills/vbook-extensions/templates/<type>/` thành `<tên-ext>/`. Các loại: `novel`, `comic`, `audio`, `video`, `tts`, `translate`, `ai`.
